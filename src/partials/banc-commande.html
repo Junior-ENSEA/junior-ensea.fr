@@ -1,0 +1,22 @@
+<div class="banc-demo" data-demo="commande">
+  <div class="banc-scene">
+    <canvas role="img" aria-label="Un drone rejoint l'altitude demandée. La courbe de sa trajectoire se compare à la consigne."></canvas>
+    <div class="banc-poignees"></div>
+    <noscript><img src="/assets/images/expertises/banc-commande.webp" width="951" height="609" loading="lazy" alt="Un drone rejoint l'altitude demandée. La courbe de sa trajectoire se compare à la consigne."></noscript>
+  </div>
+  <div class="banc-pupitre">
+    <p class="banc-consigne">Tirez la ligne jaune&nbsp;: le drone doit la rejoindre.</p>
+    <dl class="banc-releves">
+      <div><dt>Dépassement</dt><dd class="mesure" data-releve="depassement">0 %</dd></div>
+      <div><dt>Stabilisé en</dt><dd class="mesure" data-releve="reponse">…</dd></div>
+      <div><dt>Écart</dt><dd class="mesure" data-releve="ecart">…</dd></div>
+    </dl>
+    <div class="banc-reglages">
+      <div class="banc-reglage"><label for="banc-kp">Réaction <span>(Kp)</span></label><output class="mesure" for="banc-kp">14</output><input type="range" id="banc-kp" data-reglage="kp" min="0" max="30" step="0.5" value="14"></div>
+      <div class="banc-reglage"><label for="banc-ki">Mémoire <span>(Ki)</span></label><output class="mesure" for="banc-ki">5</output><input type="range" id="banc-ki" data-reglage="ki" min="0" max="20" step="0.5" value="5"></div>
+      <div class="banc-reglage"><label for="banc-kd">Frein <span>(Kd)</span></label><output class="mesure" for="banc-kd">3.4</output><input type="range" id="banc-kd" data-reglage="kd" min="0" max="12" step="0.2" value="3.4"></div>
+      <button class="banc-bouton" type="button" data-action="rafale">Souffler une rafale</button>
+    </div>
+  </div>
+  <p class="vh" aria-live="polite"></p>
+</div>

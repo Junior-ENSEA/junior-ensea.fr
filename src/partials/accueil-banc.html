@@ -1,0 +1,44 @@
+<section class="bloc t-papier banc" id="banc" aria-labelledby="banc-titre">
+  <div class="wrap">
+    <div class="tete">
+      <h2 id="banc-titre">Le banc d'essai est ouvert</h2>
+      <p>Cinq problèmes d'ingénieur, simulés pour de vrai dans votre navigateur. Vous agissez sur le jaune, le calcul répond en bleu.</p>
+    </div>
+  </div>
+  <div class="banc-corps">
+    <ul class="banc-choix" aria-label="Choisir un problème">
+      <li><a href="#essai-electronique">Faire tenir l'électronique sur une carte</a></li>
+      <li><a href="#essai-data">Trier automatiquement</a></li>
+      <li><a href="#essai-signal">Entendre malgré le bruit</a></li>
+      <li><a href="#essai-commande">Piloter une machine</a></li>
+      <li><a href="#essai-reseau">Tenir quand un lien casse</a></li>
+    </ul>
+    <div class="banc-panneaux">
+      <div class="banc-panneau" id="essai-electronique">
+        <h3 class="vh">Faire tenir l'électronique sur une carte</h3>
+        {{> banc-electronique}}
+        <p class="banc-phrase">Votre montage marche sur plaque d'essai&nbsp;? Nous dessinons le schéma, routons la carte et préparons les fichiers de fabrication. <a class="lien" href="/prestations/electronique-iot/">L'expertise électronique</a></p>
+      </div>
+      <div class="banc-panneau" id="essai-data">
+        <h3 class="vh">Trier automatiquement</h3>
+        {{> banc-data}}
+        <p class="banc-phrase">Des pièces, des mesures ou des documents à classer&nbsp;? Nous testons un modèle sur vos exemples et vous donnons ses limites avec ses résultats. <a class="lien" href="/prestations/data-ia-signal/">L'expertise data et IA</a></p>
+      </div>
+      <div class="banc-panneau" id="essai-signal">
+        <h3 class="vh">Entendre malgré le bruit</h3>
+        {{> banc-signal}}
+        <p class="banc-phrase">Un capteur qui grésille, un enregistrement pollué&nbsp;? Nous isolons l'information utile et chiffrons ce que le traitement apporte. <a class="lien" href="/prestations/data-ia-signal/#signal">Le traitement du signal</a></p>
+      </div>
+      <div class="banc-panneau" id="essai-commande">
+        <h3 class="vh">Piloter une machine</h3>
+        {{> banc-commande}}
+        <p class="banc-phrase">Un moteur, un chauffage, un robot à stabiliser&nbsp;? Nous choisissons les mesures, réglons la commande et documentons ses conditions d'usage. <a class="lien" href="/prestations/ingenierie-energie/">L'expertise commande et énergie</a></p>
+      </div>
+      <div class="banc-panneau" id="essai-reseau">
+        <h3 class="vh">Tenir quand un lien casse</h3>
+        {{> banc-reseau}}
+        <p class="banc-phrase">Des équipements qui doivent rester joignables&nbsp;? Nous cartographions les flux, dessinons l'architecture et testons les communications. <a class="lien" href="/prestations/reseaux-cybersecurite/">L'expertise informatique et réseaux</a></p>
+      </div>
+    </div>
+  </div>
+</section>
