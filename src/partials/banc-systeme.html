@@ -1,0 +1,43 @@
+<div class="banc-demo banc-demo--systeme" data-demo="systeme">
+  <div class="sys-source">
+    <p class="banc-consigne">Ouvrez la porte de la chambre froide et suivez la mesure.</p>
+    <div class="banc-reglages">
+      <div class="banc-reglage"><label for="sys-porte">Porte</label><output class="mesure" for="sys-porte">0</output><input type="range" id="sys-porte" data-reglage="porte" min="0" max="100" step="5" value="0"></div>
+    </div>
+    <dl class="banc-releves"><div><dt>Température réelle</dt><dd class="mesure" data-releve="reel">-18,0&nbsp;°C</dd></div></dl>
+  </div>
+  <ol class="sys-chaine" role="list">
+    <li>
+      <canvas aria-hidden="true"></canvas>
+      <p class="mesure" data-releve="tension"></p>
+      <h3><a href="/prestations/electronique-iot/">Électronique et embarqué</a></h3>
+      <p>Le capteur transforme la température en tension, le microcontrôleur la mesure.</p>
+    </li>
+    <li>
+      <canvas aria-hidden="true"></canvas>
+      <p class="mesure" data-releve="trame"></p>
+      <h3><a href="/prestations/reseaux-cybersecurite/#reseaux">Réseaux</a></h3>
+      <p>Chaque mesure devient huit bits, envoyés jusqu'au serveur.</p>
+    </li>
+    <li>
+      <canvas aria-hidden="true"></canvas>
+      <p class="mesure" data-releve="moyenne"></p>
+      <h3><a href="/prestations/data-ia-signal/">Data et signal</a></h3>
+      <p>Le modèle lisse les mesures et repère le dépassement du seuil.</p>
+    </li>
+    <li>
+      <canvas aria-hidden="true"></canvas>
+      <p class="mesure" data-releve="alerte"></p>
+      <h3><a href="/prestations/creation-web/">Web et logiciel</a></h3>
+      <p>L'application affiche la courbe et prévient la bonne personne.</p>
+    </li>
+    <li>
+      <canvas aria-hidden="true"></canvas>
+      <p class="mesure" data-releve="froid"></p>
+      <h3><a href="/prestations/ingenierie-energie/">Énergie et commande</a></h3>
+      <p>La régulation relance le groupe froid, puis le coupe dès que possible.</p>
+    </li>
+  </ol>
+  <p class="sys-note">Exemple fictif, simulé en direct. Une seconde ici dure une minute là-bas.</p>
+  <p class="vh" aria-live="polite"></p>
+</div>

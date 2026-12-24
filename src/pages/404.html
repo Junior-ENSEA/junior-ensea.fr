@@ -1,0 +1,22 @@
+<!--{"path":"/404.html","title":"Signal perdu (erreur 404) | Junior ENSEA","description":"Cette page n'émet plus. Retrouvez une page du site de Junior ENSEA.","css":["pages"],"js":["pages"],"sitemap":false}-->
+<section class="t-papier pg-perdu" aria-labelledby="perdu-titre">
+  <div class="wrap">
+    <h1 id="perdu-titre">Signal <span>perdu</span></h1>
+    <p class="pg-perdu__chapo">Rien n'émet sur 404&nbsp;kHz. L'adresse est incomplète, ou la page a déménagé. <span class="pg-perdu__js">Tournez le bouton, quatre stations répondent encore.</span></p>
+    <div class="pg-perdu__cadran">
+      <label for="freq">Fréquence</label>
+      <output for="freq" class="mesure">404 kHz</output>
+      <input id="freq" type="range" min="300" max="1600" step="4" value="404">
+    </div>
+    <nav aria-label="Pages utiles">
+      <ul class="pg-perdu__stations">
+        <li data-khz="560"><a href="/">Accueil</a></li>
+        <li data-khz="832"><a href="/prestations/creation-web/">Création web</a></li>
+        <li data-khz="1108"><a href="/specialites/">Expertises</a></li>
+        <li data-khz="1444"><a href="/nous-contacter/">Nous écrire</a></li>
+      </ul>
+    </nav>
+    <p class="vh" role="status"></p>
+  </div>
+  <canvas class="pg-perdu__onde" aria-hidden="true"></canvas>
+</section>

@@ -1,0 +1,24 @@
+<div class="banc-demo" data-demo="data">
+  <div class="banc-scene">
+    <canvas role="img" aria-label="Plan où des points de deux familles sont séparés par la frontière que trace un réseau de neurones."></canvas>
+    <div class="banc-poignees"></div>
+    <noscript><img src="/assets/images/expertises/banc-data.webp" width="951" height="609" loading="lazy" alt="Plan où des points de deux familles sont séparés par la frontière que trace un réseau de neurones."></noscript>
+  </div>
+  <div class="banc-pupitre">
+    <p class="banc-consigne">Posez des points&nbsp;: le modèle réapprend à les séparer.</p>
+    <dl class="banc-releves">
+      <div><dt>Bien classés</dt><dd class="mesure" data-releve="justes">…</dd></div>
+      <div><dt>Précision</dt><dd class="mesure" data-releve="precision">…</dd></div>
+      <div><dt>Passes</dt><dd class="mesure" data-releve="passes">…</dd></div>
+    </dl>
+    <div class="banc-reglages">
+      <fieldset class="banc-classes"><legend class="vh">Famille du prochain point</legend>
+        <label><input type="radio" name="banc-classe" value="1" checked><span class="banc-point banc-point--plein" aria-hidden="true"></span>Plein</label>
+        <label><input type="radio" name="banc-classe" value="0"><span class="banc-point" aria-hidden="true"></span>Anneau</label>
+      </fieldset>
+      <button class="banc-bouton" type="button" data-action="exemple">Autre exemple</button>
+      <button class="banc-bouton" type="button" data-action="effacer">Tout effacer</button>
+    </div>
+  </div>
+  <p class="vh" aria-live="polite"></p>
+</div>

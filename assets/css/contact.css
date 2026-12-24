@@ -1,0 +1,80 @@
+/* Formulaire. Fond jaune : c'est la voie du visiteur. */
+.ctc-grille { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); grid-template-areas: "tete form" "suite form"; grid-template-rows: auto 1fr; gap: clamp(2.5rem, 5vw, 5rem) clamp(2.5rem, 7vw, 7.5rem); }
+.ctc-tete { grid-area: tete; }
+.ctc-zone { grid-area: form; }
+.ctc-suite { grid-area: suite; max-width: 30rem; align-self: start; position: sticky; top: 7rem; }
+.ctc-titre { font-size: min(7.5vw, 7rem); font-weight: 900; font-stretch: 100%; line-height: .86; letter-spacing: -.04em; margin-left: -.04em; text-wrap: nowrap; }
+.ctc-titre:focus { outline: none; }
+.ctc-direct { margin-top: clamp(1.5rem, 3vw, 2.5rem); font-size: var(--t-m); }
+.ctc-direct a { font-size: clamp(1.5rem, 1.1rem + 1.5vw, 2.25rem); font-weight: 700; line-height: 1.3; letter-spacing: -.01em; }
+.ctc-suite h3 { margin-bottom: 1.25rem; }
+.ctc-etapes { counter-reset: etape; display: grid; gap: 1.1rem; }
+.ctc-etapes li { counter-increment: etape; position: relative; padding-left: 2.5rem; line-height: 1.45; }
+.ctc-etapes li::before { content: counter(etape); position: absolute; left: 0; top: .14em; font: 900 1.45rem/1 var(--display); }
+
+.ctc-form { display: grid; gap: 1.75rem; }
+.ctc-piege { position: absolute; left: -200vw; }
+.ctc-besoin { min-width: 0; }
+.ctc-besoin legend { padding: 0; margin-bottom: .6rem; }
+.ctc-choix { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+.ctc-option { position: relative; display: flex; align-items: center; gap: .8rem; min-height: 4rem; padding: .75rem 1.1rem; border: 2px solid var(--encre); border-radius: var(--feuille-s); font-weight: 700; line-height: 1.2; cursor: pointer; transition: background-color .2s, color .2s, border-radius .35s var(--ease); }
+.ctc-option--large { grid-column: 1 / -1; min-height: 5.5rem; font: 800 var(--t-xl)/1 var(--display); font-stretch: 112%; letter-spacing: -.02em; }
+.ctc-option:hover { background: var(--jaune-vif); border-radius: 1.5rem; }
+.champ .ctc-option input { appearance: none; -webkit-appearance: none; flex: none; width: 1.5rem; height: 1.5rem; min-height: 0; margin: 0; padding: 0; border: 2px solid currentColor; border-radius: 50%; background: transparent; cursor: pointer; outline: none; }
+.ctc-option:has(input:checked) { background: var(--encre); color: #fff; }
+.champ .ctc-option input:checked { border-color: var(--jaune); background: radial-gradient(circle, var(--jaune) 0 42%, transparent 48%); }
+.ctc-option:has(input:focus-visible) { outline: 3px solid var(--encre); outline-offset: 3px; }
+
+.ctc-aide { font-size: var(--t-s); line-height: 1.4; color: var(--doux); }
+.ctc-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem .75rem; }
+.ctc-envoi { display: grid; grid-template-columns: auto 1fr; gap: 1rem 1.5rem; align-items: center; }
+.ctc-envoi .btn { min-height: 4rem; padding-inline: 2.25rem; font-size: 1.125rem; }
+.ctc-envoi p { font-size: var(--t-xs); line-height: 1.45; max-width: 24rem; }
+.ctc-echec:empty { display: none; }
+.ctc-echec { padding: 1.1rem 1.25rem; background: #fff; border: 2px solid var(--erreur); border-radius: var(--feuille-s); line-height: 1.45; }
+.ctc-echec strong { color: var(--erreur); }
+
+/* Croquis : ardoise vide, ou aperçu du dessin joint */
+.ctc-dessin { position: relative; border: 2px solid var(--encre); border-radius: var(--feuille-s); overflow: hidden; }
+.ctc-dessin canvas { width: 100%; height: 12rem; }
+.ctc-dessin__pied { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .5rem .5rem .5rem 1.1rem; line-height: 1.3; }
+.ctc-dessin__pied p { font-size: var(--t-s); }
+.ctc-dessin__pied button { flex: none; min-height: 2.75rem; padding: 0 1rem; background: none; border: 0; text-decoration: underline; text-underline-offset: .2em; }
+.ctc-dessin.est-vide { background: linear-gradient(var(--quad) 1px, transparent 1px) 0 -1px / 100% 1.9rem, linear-gradient(90deg, var(--quad) 1px, transparent 1px) -1px 0 / 1.9rem 100%, var(--jaune-vif); --quad: rgb(26 31 92 / .1); }
+.ctc-dessin.est-vide canvas { height: 9.5rem; }
+.ctc-dessin.est-vide .ctc-dessin__pied { position: absolute; inset: auto 0 0; pointer-events: none; }
+.ctc-dessin.est-vide button { pointer-events: auto; display: none; font-weight: 700; }
+.ctc-dessin.est-vide.est-actif { touch-action: none; user-select: none; -webkit-user-select: none; box-shadow: inset 0 0 0 3px var(--encre); }
+@media (hover: hover) and (pointer: fine) { .ctc-dessin.est-vide { cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='36' height='36' viewBox='0 0 36 36'%3E%3Cpath d='M3 33l3-10L25 4c1.600-1.600 4-1.600 5.600 0l1.400 1.400c1.600 1.600 1.600 4 0 5.600L13 30z' fill='%231A1F5C' stroke='%23FFD21F' stroke-width='1.500' stroke-linejoin='round'/%3E%3Cpath d='M9 24L25.500 7.500 28.500 10.500 12 27z' fill='%23FFE066'/%3E%3C/svg%3E") 3 33, crosshair; user-select: none; -webkit-user-select: none; } }
+@media (any-pointer: coarse) { .ctc-dessin.est-vide button { display: block; } }
+
+/* Confirmation */
+.ctc-merci { display: grid; gap: 1.25rem; align-content: start; }
+.ctc-merci canvas { width: min(100%, 27rem); height: clamp(15rem, 30vw, 24rem); }
+.ctc-merci h3 { font-size: var(--t-2xl); font-weight: 900; font-stretch: 112%; line-height: .95; }
+.ctc-merci h3:focus { outline: none; }
+.ctc-merci p { max-width: 34rem; font-size: var(--t-l); line-height: 1.4; }
+.ctc-merci .btn { justify-self: start; }
+
+.ctc-preciser { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 2.5rem clamp(2.5rem, 7vw, 7.5rem); }
+.ctc-preciser h2 { font-size: clamp(1.75rem, 1.2rem + 2.2vw, 3rem); }
+.ctc-preciser h2 + p { margin-top: 1.25rem; max-width: 26rem; }
+.ctc-points > div { padding-block: 1.25rem; border-top: 2px solid var(--trait); }
+.ctc-points > div:first-child { padding-top: 0; border-top: 0; }
+.ctc-points dt { font: 800 var(--t-l)/1.15 var(--display); font-stretch: 105%; letter-spacing: -.01em; }
+.ctc-points dd { margin-top: .4rem; color: var(--doux); }
+
+@media (max-width: 60rem) {
+  .ctc-grille { grid-template-columns: minmax(0, 1fr); grid-template-areas: "tete" "form" "suite"; }
+  .ctc-titre { font-size: min(16.8vw, 9rem); }
+  .ctc-suite { position: static; }
+  .ctc-preciser { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 34rem) {
+  .ctc-duo, .ctc-envoi { grid-template-columns: minmax(0, 1fr); }
+  .ctc-option { padding-inline: .8rem; gap: .6rem; font-size: var(--t-s); }
+  .ctc-option--large { font-size: var(--t-xl); padding-inline: 1.1rem; }
+  .ctc-envoi .btn { width: 100%; }
+}
+/* Sur sa propre page, le formulaire commence sous l'en-tête */
+#contenu > h1.vh + .ctc { padding-top: clamp(1.25rem, 3vw, 3rem); }
